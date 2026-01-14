@@ -36,7 +36,7 @@ const Index = () => {
 
     const handleSubmit = async () => {
         try {
-            const res = await fetch("https://friendly-telegram-x5v6p759jwq9c99rr-3000.app.github.dev/click",
+            const res = await fetch("https://congenial-potato-wrg6jwxxqgr725ppx-3000.app.github.dev/click",
                 {
                     method: "POST",
                     credentials: "include",

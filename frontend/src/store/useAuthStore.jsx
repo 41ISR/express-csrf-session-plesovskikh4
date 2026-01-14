@@ -4,7 +4,7 @@ export const useAuthStore = create((set, get) => ({
     user: undefined,
     checkAuth: async () => {
         try {
-            const res = await fetch("https://friendly-telegram-x5v6p759jwq9c99rr-3000.app.github.dev/auth/me", {
+            const res = await fetch("https://congenial-potato-wrg6jwxxqgr725ppx-3000.app.github.dev/auth/me", {
                 credentials: "include"
             })
 
@@ -25,7 +25,7 @@ export const useAuthStore = create((set, get) => ({
     csrfToken: undefined,
     getCsrfToken: async() => {
       try {
-            const res = await fetch("https://friendly-telegram-x5v6p759jwq9c99rr-3000.app.github.dev/csrf-token", {
+            const res = await fetch("https://congenial-potato-wrg6jwxxqgr725ppx-3000.app.github.dev/csrf-token", {
                 credentials: "include"
             })
 

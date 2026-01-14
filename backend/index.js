@@ -17,7 +17,7 @@ app.use(cors({
     origin: true, // ТОЛЬКО ДЛЯ CODESPACES
     credentials: true,
     methods: ["GET", "POST", "DELETE", "PUT", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization"],
+    allowedHeaders: ["Content-Type", "Authorization","X-CSRF-Token"],
     exposedHeaders: ["set-cookie"]
 }))
 app.use(session({
@@ -79,6 +79,7 @@ app.post("/auth/signup", (req, res) => {
 })
 
 app.post("/auth/signin", (req, res) => {
+    try{
     const { email, password } = req.body
     const user = db
         .prepare(`SELECT * FROM users WHERE email = ?`)
@@ -98,6 +99,10 @@ app.post("/auth/signin", (req, res) => {
     req.session.clicks = user.clicks
 
     res.status(200).json(user)
+    }catch(error){
+        console.error(error)
+        res.status(400).json(error)
+    }
 })
 
 app.post("/auth/logout", (req, res) => {
