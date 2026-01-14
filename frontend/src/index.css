@@ -60,10 +60,13 @@ h1 {
 }
 
 .form-card {
+  display: flex;
+  flex-direction: column;
   background: white;
   padding: 30px;
   border-radius: 12px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+
 }
 
 .form-card h2 {
@@ -363,3 +366,12 @@ h1 {
   font-size: 0.9em;
   line-height: 1.6;
 }
+
+a.form-link{
+  display: flex;
+  text-decoration: none;
+  color: #333;
+  margin-top: 1rem;
+  align-self: center;
+}
+
